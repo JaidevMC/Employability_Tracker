@@ -1,0 +1,146 @@
+/* ===== PAGE ===== */
+
+.admin-performance {
+  padding: 30px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== TITLE ===== */
+
+.admin-performance h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 20px;
+}
+
+/* ===== SEARCH ===== */
+
+.perf-search {
+  width: 320px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #cbd5f5;
+  outline: none;
+  font-size: 14px;
+  margin-bottom: 25px;
+  transition: 0.3s;
+}
+
+.perf-search:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.4);
+}
+
+/* ===== SECTION CARD ===== */
+
+.perf-section {
+  margin-top: 30px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.perf-section:hover {
+  transform: translateY(-3px);
+}
+
+/* ===== SECTION TITLE ===== */
+
+.perf-section h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #334155;
+}
+
+/* ===== TABLE ===== */
+
+.perf-section table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.perf-section thead {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+}
+
+.perf-section th,
+.perf-section td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+/* ROW HOVER */
+
+tbody tr {
+  transition: 0.2s;
+}
+
+tbody tr:hover {
+  background: #f1f5f9;
+  transform: scale(1.01);
+}
+
+/* ===== LOW ATTENDANCE LIST ===== */
+
+.perf-section ul {
+  padding-left: 20px;
+}
+
+.perf-section li {
+  margin: 8px 0;
+  color: #475569;
+}
+
+/* ===== CHART CONTAINER ===== */
+
+.chart-row {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* ===== CHART BOX ===== */
+
+.chart-box {
+  flex: 1;
+  min-width: 280px;
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  transition: 0.3s;
+}
+
+.chart-box:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== CHART TITLE ===== */
+
+.chart-box h3 {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #1e293b;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+  .perf-search {
+    width: 100%;
+  }
+
+  .chart-row {
+    flex-direction: column;
+  }
+}

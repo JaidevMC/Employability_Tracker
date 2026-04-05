@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import "../styles/login.css";
 
 function Register() {
   const navigate = useNavigate();
@@ -63,7 +64,7 @@ function Register() {
   return (
     <div className="login-container">
       <div className="login-box">
-        <h2>Employee Registration</h2>
+        <h2>Register to Login</h2>
         <p className="login-subtitle">Create your account</p>
 
         <input
@@ -75,7 +76,7 @@ function Register() {
 
         <input
           type="text"
-          placeholder="Field Type (HR / Developer / Manager)"
+          placeholder="Career Stage (Student / Job Seeker / Fresher)"
           value={fieldType}
           onChange={(e) => setFieldType(e.target.value)}
         />

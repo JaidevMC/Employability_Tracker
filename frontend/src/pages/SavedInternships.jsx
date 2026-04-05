@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "../styles/saved.css";
 
 function SavedInternships() {
   const [internships, setInternships] = useState([]);
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user"));
+
+  const getStatusClass = (status) => {
+    if (status === "approved") return "approved-badge";
+    if (status === "rejected") return "rejected-badge";
+    return "pending-badge";
+  };
 
   const fetchInternships = async () => {
     const res = await fetch(
@@ -16,11 +23,16 @@ function SavedInternships() {
   };
 
   useEffect(() => {
+    if (!user || !user.id) {
+      navigate("/");
+      return;
+    }
+
     fetchInternships();
   }, []);
 
   const filteredInternships = internships.filter(intern =>
-    intern.company.toLowerCase().includes(search.toLowerCase())
+    intern.company?.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -42,12 +54,18 @@ function SavedInternships() {
       />
 
       <div className="skills-grid">
+
         {filteredInternships.length === 0 && (
           <p className="no-skill">No internships found.</p>
         )}
 
         {filteredInternships.map((intern) => (
-          <div key={intern._id} className="skill-card">
+          <div key={intern._id} className="skill-card project-card">
+
+            <div className={`status-badge ${getStatusClass(intern.approvalStatus)}`}>
+              {intern.approvalStatus || "pending"}
+            </div>
+
             <h3>{intern.company}</h3>
 
             <div className="skill-details">
@@ -59,6 +77,7 @@ function SavedInternships() {
               <p><strong>Paid:</strong> {intern.paid}</p>
               <p><strong>Description:</strong> {intern.description}</p>
             </div>
+
           </div>
         ))}
       </div>

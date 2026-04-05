@@ -1,117 +1,251 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import "../styles/dashboard.css";
 
-function Dashboard() {
+function Dashboard({ setIsLoggedIn }) {
+  const navigate = useNavigate();
+
   const [userData, setUserData] = useState(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [savedOpen, setSavedOpen] = useState(false);
+
   const user = JSON.parse(localStorage.getItem("user"));
+  const userId = user?.id || user?._id;
+  const [notifications, setNotifications] = useState([]);
+  const [showNotif, setShowNotif] = useState(false);
 
-  // Fetch user data
-  useEffect(() => {
-    fetch(`http://127.0.0.1:5000/api/user/${user.id}`)
-      .then(res => res.json())
-      .then(data => setUserData(data));
-  }, []);
+  /* 🔔 DONE FUNCTION */
+  const handleDone = (id) => {
+    fetch(`http://127.0.0.1:5000/api/notification/read/${id}`, {
+      method: "PUT"
+    });
 
-  // Delete skill
-  const handleDelete = async (skillId) => {
-    await fetch(
-      `http://127.0.0.1:5000/api/user/delete-skill/${user.id}/${skillId}`,
-      { method: "DELETE" }
-    );
-
-    // Refresh data
-    const updated = await fetch(
-      `http://127.0.0.1:5000/api/user/${user.id}`
-    );
-    const data = await updated.json();
-    setUserData(data);
+    // remove instantly
+    setNotifications(prev => prev.filter(n => n._id !== id));
   };
 
+  /* 📊 FETCH USER DATA */
+  useEffect(() => {
+    if (!userId) return;
+
+    fetch(`http://127.0.0.1:5000/api/user/${userId}`)
+      .then(res => res.json())
+      .then(data => setUserData(data));
+  }, [userId]);
+
+  /* 🔔 FETCH NOTIFICATIONS */
+  useEffect(() => {
+    if (!userId) return;
+
+    fetch(`http://127.0.0.1:5000/api/notification/${userId}`)
+      .then(res => res.json())
+      .then(data => {
+        console.log("NOTIFICATIONS:", data);
+        setNotifications(data);
+      });
+  }, [userId]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (!e.target.closest(".notif-container")) {
+        setShowNotif(false);
+      }
+    };
+
+    document.addEventListener("click", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+    };
+  }, []);
+
+  /* 🔥 UNREAD COUNT */
+  const unreadCount = notifications.length;
+
+  /* STATUS COUNTS */
+
+  const totalPending =
+    (userData?.skills?.filter(s => s.approvalStatus === "pending").length || 0) +
+    (userData?.projects?.filter(p => p.approvalStatus === "pending").length || 0) +
+    (userData?.internships?.filter(i => i.approvalStatus === "pending").length || 0) +
+    (userData?.certifications?.filter(c => c.approvalStatus === "pending").length || 0);
+
+  const totalApproved =
+    (userData?.skills?.filter(s => s.approvalStatus === "approved").length || 0) +
+    (userData?.projects?.filter(p => p.approvalStatus === "approved").length || 0) +
+    (userData?.internships?.filter(i => i.approvalStatus === "approved").length || 0) +
+    (userData?.certifications?.filter(c => c.approvalStatus === "approved").length || 0);
+
+  const totalRejected =
+    (userData?.skills?.filter(s => s.approvalStatus === "rejected").length || 0) +
+    (userData?.projects?.filter(p => p.approvalStatus === "rejected").length || 0) +
+    (userData?.internships?.filter(i => i.approvalStatus === "rejected").length || 0) +
+    (userData?.certifications?.filter(c => c.approvalStatus === "rejected").length || 0);
   return (
-    <div className="page">
 
-      {/* Profile Section */}
-      <div className="profile">
-        <h3>Employee Profile</h3>
-        <p><strong>Name:</strong> {userData?.name}</p>
-        <p><strong>Field type:</strong> {userData?.fieldType}</p>
-        <p><strong>Email:</strong> {userData?.email}</p>
+    <div className="dashboard-layout">
+
+      {/* SIDEBAR */}
+
+      <div className={`dashboard-sidebar ${sidebarOpen ? "open" : ""}`}>
+        <Link to="/dashboard" onClick={() => setSidebarOpen(false)}>🏠 Overview</Link>
+        <div
+          className="sidebar-item"
+          onClick={() => setSavedOpen(!savedOpen)}
+        >
+          📁 Saved Details ▾
+        </div>
+
+        {savedOpen && (
+          <div className="sidebar-submenu">
+
+            <Link to="/saved-skills">Saved Skills</Link>
+            <Link to="/saved-projects">Submitted Projects</Link>
+            <Link to="/saved-internships">Submitted Internships</Link>
+            <Link to="/saved-certifications">Submitted Certifications</Link>
+
+          </div>
+        )}
+        <Link to="/attendance">📅 Attendance</Link>
+        <Link to="/my-performance" className="sidebar-link">📊 Performance</Link>
+        <Link to="/ranking">🏆 Ranking</Link>
+        <Link to="/resume">📄 Resume Upload</Link>
+        <Link to="/report">📑 Report Submission</Link>
+        <Link to="/experience">💼 Placement Experience</Link>
+        <Link to="/profile">👤 Profile</Link>
       </div>
 
-      {/* Dashboard Grid */}
-      <div className="dashboard-grid">
+      {/* MAIN DASHBOARD */}
 
-        {/* Skills Box */}
-        <div className="dashboard-box">
-          <h3>Skills</h3>
+      <div className="student-dashboard">
+        <div className="notif-container">
 
-          <Link to="/add-skill">
-            <button className="add-btn">Add Skill</button>
-          </Link>
-          <Link to="/saved-skills">
-          <button className="add-btn" style={{ marginLeft: "10px" }}>
-            Saved Details
-          </button>
-          </Link>
+          <div className="bell" onClick={() => setShowNotif(!showNotif)}>
+            🔔
+            {unreadCount > 0 && (
+              <span className="badge">{unreadCount}</span>
+            )}
+          </div>
+
+          {showNotif && (
+            <div className="notif-popup" onClick={(e) => e.stopPropagation()}>
+              <h4>Notifications</h4>
+
+              {notifications.length === 0 ? (
+                <p>No notifications</p>
+              ) : (
+                [...notifications]
+                  .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                  .map(n => (
+                    <div key={n._id} className="notif-card">
+                      <span>{n.message}</span>
+
+                      <button
+                        className="done-btn"
+                        onClick={(e) => {
+                          e.stopPropagation();   // 🔥 VERY IMPORTANT
+                          handleDone(n._id);
+                        }}
+                      >
+                        Done
+                      </button>
+                    </div>
+                  ))
+              )}
+
+            </div>
+          )}
         </div>
-        
-        {/* PROJECTS */}
-        <div className="dashboard-box">
-          <h3>Projects</h3>
+        <button
+          className="logout-btn"
+          onClick={() => {
+            localStorage.removeItem("user");
+            setIsLoggedIn(false);
+            navigate("/", { replace: true });
+          }}
+        >
+          Logout
+        </button>
 
-          <Link to="/add-project">
-            <button className="add-btn">Add Project</button>
-          </Link>
+        {/* HAMBURGER BUTTON */}
 
-          <Link to="/saved-projects">
-            <button className="add-btn" style={{ marginLeft: "10px" }}>
-              Saved Details
-            </button>
-          </Link>
-        </div>
-
-
-        {/* INTERNSHIPS */}
-        <div className="dashboard-box">
-          <h3>Internships</h3>
-
-          <Link to="/add-internship">
-            <button className="add-btn">Add Internship</button>
-          </Link>
-
-          <Link to="/saved-internships">
-            <button className="add-btn" style={{ marginLeft: "10px" }}>
-              Saved Details
-            </button>
-          </Link>
-        </div>
-
-
-        {/* CERTIFICATIONS */}
-        <div className="dashboard-box">
-          <h3>Certifications</h3>
-
-          <Link to="/add-certification">
-            <button className="add-btn">Add Certification</button>
-          </Link>
-
-          <Link to="/saved-certifications">
-            <button className="add-btn" style={{ marginLeft: "10px" }}>
-              Saved Details
-            </button>
-          </Link>
+        <div
+          className="menu-btn"
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+        >
+          ☰
         </div>
 
-        {/* Performance Box */}
-        <div className="dashboard-box">
-          <h3>Performance Summary</h3>
-          <Link to="/score">
-            <button className="add-btn">View Performance</button>
-          </Link>
+
+        {/* PROFILE */}
+
+        <div className="profile-card">
+          <h2>{userData?.name}</h2>
+          <p>{userData?.fieldType}</p>
+          <p>{userData?.email}</p>
+        </div>
+
+
+        {/* STATUS CARDS */}
+
+        <div className="status-summary">
+
+          <div className="status-card pending-card">
+            <h4>Pending</h4>
+            <p>{totalPending}</p>
+          </div>
+
+          <div className="status-card approved-card">
+            <h4>Approved</h4>
+            <p>{totalApproved}</p>
+          </div>
+
+          <div className="status-card rejected-card">
+            <h4>Rejected</h4>
+            <p>{totalRejected}</p>
+          </div>
+
+        </div>
+
+
+        {/* DASHBOARD GRID */}
+
+        <div className="dashboard-grid">
+
+          <div className="dashboard-box">
+            <h3>💡 Skills</h3>
+            <Link to="/add-skill">
+              <button className="primary-btn">Add Skill</button>
+            </Link>
+          </div>
+
+          <div className="dashboard-box">
+            <h3>📁 Projects</h3>
+            <Link to="/add-project">
+              <button className="primary-btn">Add Project</button>
+            </Link>
+          </div>
+
+          <div className="dashboard-box">
+            <h3>💼 Internships</h3>
+            <Link to="/add-internship">
+              <button className="primary-btn">Add Internship</button>
+            </Link>
+          </div>
+
+          <div className="dashboard-box">
+            <h3>🎓 Certifications</h3>
+            <Link to="/add-certification">
+              <button className="primary-btn">Add Certification</button>
+            </Link>
+          </div>
+
         </div>
 
       </div>
+
     </div>
+
   );
 }
 

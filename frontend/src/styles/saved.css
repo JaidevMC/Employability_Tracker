@@ -1,0 +1,134 @@
+/* ===== SAVED PAGES ===== */
+
+.saved-container {
+  padding: 30px;
+  font-family: "Poppins", sans-serif;
+  background: #f4f6f9;
+  min-height: 100vh;
+}
+
+.saved-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.skill-count {
+  background: #1976d2;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.search-bar {
+  width: 300px;
+  padding: 10px;
+  margin-bottom: 25px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* GRID */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.skill-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid #1976d2;
+  position: relative;
+}
+
+.skill-card h3 {
+  margin-bottom: 10px;
+  color: #1976d2;
+}
+
+.skill-details p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+/* STATUS BADGE */
+.status-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  text-transform: capitalize;
+  color: white;
+}
+
+.pending-badge {
+  background-color: #ff9800;
+}
+
+.approved-badge {
+  background-color: #4caf50;
+}
+
+.rejected-badge {
+  background-color: #f44336;
+}
+
+/* ACTION BUTTONS */
+.skill-actions {
+  margin-top: 15px;
+}
+
+.edit-btn {
+  background: #4caf50;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  margin-right: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background: #f44336;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #388e3c;
+}
+
+.delete-btn:hover {
+  background: #d32f2f;
+}
+
+.back-btn {
+  margin-top: 30px;
+  padding: 10px 18px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: #125aa3;
+}
+
+.no-skill {
+  font-size: 14px;
+  color: #666;
+}

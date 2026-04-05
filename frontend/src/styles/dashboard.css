@@ -1,0 +1,400 @@
+/* ===== STUDENT DASHBOARD ===== */
+
+.student-dashboard {
+  padding: 50px;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+.student-dashboard .logout-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+}
+/* ================= PROFILE CARD ================= */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background: #2b6cb0;
+  z-index: 1000;
+}
+.profile-card {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: white;
+  padding: 35px;
+  border-radius: 22px;
+  margin-bottom: 40px;
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.25);
+  transition: 0.3s ease;
+}
+
+.profile-card h2 {
+  margin-bottom: 10px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.profile-card p {
+  margin: 5px 0;
+  opacity: 0.9;
+  font-size: 15px;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ================= STATUS SUMMARY ================= */
+
+.status-summary {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.status-card {
+  flex: 1;
+  min-width: 200px;
+  padding: 25px;
+  border-radius: 18px;
+  color: white;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+}
+
+.status-card h4 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.status-card p {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.status-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+}
+
+.pending-card {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.approved-card {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+}
+
+.rejected-card {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+}
+
+/* ================= DASHBOARD GRID ================= */
+
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+  
+}
+
+/* Dashboard Card */
+.dashboard-box {
+  background: white;
+  padding: 20px;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Accent left border */
+.dashboard-box::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 6px;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+}
+
+/* Hover effect */
+.dashboard-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Section Title */
+.dashboard-box h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* ================= BUTTONS ================= */
+
+.primary-btn {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s ease;
+  margin-right: 10px;
+}
+
+.primary-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+.secondary-btn {
+  background: #f1f5f9;
+  color: #1e293b;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.secondary-btn:hover {
+  background: #e2e8f0;
+  transform: scale(1.05);
+}
+
+/* Make Performance Card Full Width */
+.performance-box {
+  grid-column: span 2;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 992px) {
+  .performance-box {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-dashboard {
+    padding: 25px;
+  }
+
+  .status-summary {
+    flex-direction: column;
+  }
+
+  .status-card {
+    width: 100%;
+  }
+}
+.attendance-history-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:40px;
+margin-bottom:15px;
+}
+
+.calendar-input{
+padding:6px 10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.present-text{
+color:#16a34a;
+font-weight:600;
+}
+
+.absent-text{
+color:#dc2626;
+font-weight:600;
+}
+
+.att-number{
+font-size:30px;
+font-weight:700;
+}
+.notmarked-text{
+  color: gray;
+  font-weight: 500;
+}
+.low-attendance{
+color:#ef4444;
+font-weight:600;
+}
+
+.good-attendance{
+color:#16a34a;
+font-weight:600;
+}
+.dashboard-layout{
+display:flex;
+min-height:100vh;
+}
+/* SIDEBAR */
+
+.dashboard-sidebar{
+position:fixed;
+left:-240px;
+top:0;
+width:220px;
+height:100%;
+background:#0f172a;
+color:white;
+padding:20px;
+transition:0.3s;
+z-index:1000;
+}
+
+.dashboard-sidebar.open{
+left:0;
+}
+
+.dashboard-sidebar a,
+.sidebar-item{
+display:block;
+padding:10px;
+margin:8px 0;
+cursor:pointer;
+color:white;
+text-decoration:none;
+}
+
+.dashboard-sidebar a:hover,
+.sidebar-item:hover{
+background:#2563eb;
+border-radius:6px;
+}
+
+/* SUB MENU */
+
+.sidebar-submenu{
+margin-left:10px;
+}
+
+.sidebar-submenu a{
+font-size:14px;
+opacity:0.9;
+}
+
+/* MAIN CONTENT */
+
+.student-dashboard{
+flex:1;
+padding:30px;
+}
+
+/* HAMBURGER */
+
+.menu-btn{
+font-size:28px;
+cursor:pointer;
+margin-bottom:20px;
+}
+.student-wrapper {
+  display: flex;
+}
+/* 🔔 Container */
+.notif-container {
+  position: absolute;
+  top: 20px;
+  right: 140px;
+}
+
+/* 🔔 Bell */
+.bell {
+  font-size: 22px;
+  cursor: pointer;
+  position: relative;
+}
+
+/* 🔴 Badge */
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #ef4444;
+  color: white;
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 50%;
+}
+
+/* 📩 Popup */
+.notif-popup {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: 300px;
+  max-height: 350px;
+  overflow-y: auto;
+  background: #c7ea7b;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  z-index: 999;
+}
+
+/* Title */
+.notif-popup h4 {
+  margin-bottom: 10px;
+  color: #f1f5f9;
+}
+
+/* Empty */
+.empty {
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* Each notification */
+.notif-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: rgba(230, 246, 232, 0.05);
+}
+
+/* Text */
+.notif-text {
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+/* Done button */
+.done-btn {
+  background: #22c55e;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.done-btn:hover {
+  background: #16a34a;
+}

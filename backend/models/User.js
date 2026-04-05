@@ -1,22 +1,22 @@
 const mongoose = require("mongoose");
 
-const InternshipSchema = new mongoose.Schema({
-  company: { type: String },
-  role: { type: String },
-  domain: { type: String },
-  type: { type: String },
-  duration: { type: Number },
-  status: { type: String },
-  paid: { type: String },
-  description: { type: String }
-});
-
 const SkillSchema = new mongoose.Schema({
   skillName: String,
   category: String,
   level: String,
   experience: Number,
-  usage: String
+  usage: String,
+  approvalStatus: {
+    type: String,
+    enum: ["pending", "approved", "rejected"],
+    default: "pending"
+  },
+approvalDate: {
+  type: Date
+},
+rejectionReason: {
+  type: String
+}
 });
 
 const ProjectSchema = new mongoose.Schema({
@@ -27,16 +27,60 @@ const ProjectSchema = new mongoose.Schema({
   duration: String,
   teamSize: Number,
   status: String,
-  link: String
+  link: String,
+  approvalStatus: {
+    type: String,
+    enum: ["pending", "approved", "rejected"],
+    default: "pending"
+  },
+approvalDate: {
+  type: Date
+},
+rejectionReason: {
+  type: String
+}
+});
+
+const InternshipSchema = new mongoose.Schema({
+  company: String,
+  role: String,
+  domain: String,
+  type: String,
+  duration: Number,
+  status: String,
+  paid: String,
+  description: String,
+  approvalStatus: {
+    type: String,
+    enum: ["pending", "approved", "rejected"],
+    default: "pending"
+  },
+approvalDate: {
+  type: Date
+},
+rejectionReason: {
+  type: String
+}
 });
 
 const CertificationSchema = new mongoose.Schema({
-    name: String,
-    platform: String,
-    domain: String,
-    completionDate: Date,
-    certificateUrl: String,
-    type: String
+  name: String,
+  platform: String,
+  domain: String,
+  completionDate: Date,
+  certificateUrl: String,
+  type: String,
+  approvalStatus: {
+    type: String,
+    enum: ["pending", "approved", "rejected"],
+    default: "pending"
+  },
+approvalDate: {
+  type: Date
+},
+rejectionReason: {
+  type: String
+}
 });
 
 const UserSchema = new mongoose.Schema({
@@ -49,7 +93,20 @@ const UserSchema = new mongoose.Schema({
   skills: [SkillSchema],
   projects: [ProjectSchema],
   internships: [InternshipSchema],
-  certifications: [CertificationSchema]
+  certifications: [CertificationSchema],
+  attendance: {
+  totalClasses: { type: Number, default: 0 },
+  attendedClasses: { type: Number, default: 0 },
+  records: [
+    {
+      date: String,
+      day: String,
+      period: String,
+      time: String,
+      status: String
+    }
+  ]
+},
 });
 
 module.exports =

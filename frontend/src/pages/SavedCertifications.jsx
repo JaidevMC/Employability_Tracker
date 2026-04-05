@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "../styles/saved.css";
 
 function SavedCertifications() {
   const [certifications, setCertifications] = useState([]);
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user"));
+
+  const getStatusClass = (status) => {
+    if (status === "approved") return "approved-badge";
+    if (status === "rejected") return "rejected-badge";
+    return "pending-badge";
+  };
 
   useEffect(() => {
     if (!user || !user.id) {
@@ -45,12 +52,18 @@ function SavedCertifications() {
       />
 
       <div className="skills-grid">
+
         {filteredCertifications.length === 0 && (
           <p className="no-skill">No certifications found.</p>
         )}
 
         {filteredCertifications.map((cert) => (
-          <div key={cert._id} className="skill-card">
+          <div key={cert._id} className="skill-card project-card">
+
+            <div className={`status-badge ${getStatusClass(cert.approvalStatus)}`}>
+              {cert.approvalStatus || "pending"}
+            </div>
+
             <h3>{cert.name}</h3>
 
             <div className="skill-details">
@@ -60,6 +73,7 @@ function SavedCertifications() {
               <p><strong>Certificate URL:</strong> {cert.url}</p>
               <p><strong>Type:</strong> {cert.type}</p>
             </div>
+
           </div>
         ))}
       </div>

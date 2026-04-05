@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import "../styles/forms.css";
 
 function EditSkill() {
   const { skillId } = useParams();

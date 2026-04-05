@@ -1,0 +1,135 @@
+/* ===== PAGE ===== */
+
+.ranking-page {
+  padding: 30px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== MY RANK CARD ===== */
+
+.my-rank-card {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+  padding: 30px;
+  border-radius: 18px;
+  text-align: center;
+  margin-bottom: 30px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.my-rank-card:hover {
+  transform: translateY(-5px);
+}
+
+.my-rank-card h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.my-rank-card p {
+  font-size: 48px;
+  font-weight: bold;
+}
+
+/* ===== TABLE CARD ===== */
+
+.ranking-table {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ===== TABLE (SCOPED FIX) ===== */
+
+.ranking-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* HEADER */
+
+.ranking-table thead {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+}
+
+.ranking-table th {
+  padding: 14px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* BODY */
+
+.ranking-table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+/* ROW HOVER */
+
+.ranking-table tbody tr {
+  transition: 0.2s;
+}
+
+.ranking-table tbody tr:hover {
+  background: #f1f5f9;
+  transform: scale(1.01);
+}
+
+/* ===== TOP 3 RANK STYLES ===== */
+
+.ranking-table tbody tr:nth-child(1) {
+  background: #fef3c7; /* gold */
+  font-weight: bold;
+}
+
+.ranking-table tbody tr:nth-child(2) {
+  background: #e5e7eb; /* silver */
+  font-weight: bold;
+}
+
+.ranking-table tbody tr:nth-child(3) {
+  background: #fde68a; /* bronze */
+  font-weight: bold;
+}
+
+/* ===== HIGHLIGHT CURRENT USER ===== */
+
+.highlight-row {
+  background: #dbeafe !important;
+  border-left: 5px solid #2563eb;
+}
+
+/* ===== BADGE FOR RANK ===== */
+
+.rank-badge {
+  font-weight: bold;
+}
+
+/* OPTIONAL: MEDALS */
+
+.rank-1::before { content: "🥇 "; }
+.rank-2::before { content: "🥈 "; }
+.rank-3::before { content: "🥉 "; }
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+
+  .my-rank-card p {
+    font-size: 36px;
+  }
+
+  .ranking-table th,
+  .ranking-table td {
+    padding: 10px;
+    font-size: 12px;
+  }
+}

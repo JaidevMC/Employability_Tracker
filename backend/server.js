@@ -9,6 +9,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+const path = require("path");
+
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
 // Database Connection
 mongoose
   .connect(process.env.MONGO_URI)
@@ -21,6 +25,9 @@ mongoose
 // Routes
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/user", require("./routes/user"));
+app.use("/api/submission", require("./routes/submission"));
+app.use("/api/experience", require("./routes/experience"));
+app.use("/api/notification", require("./routes/notification"));
 
 // Server Start
 const PORT = process.env.PORT || 5000;

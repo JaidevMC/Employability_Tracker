@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "../styles/saved.css";
 
 function SavedSkills() {
   const [skills, setSkills] = useState([]);
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user"));
+
+  const getStatusClass = (status) => {
+    if (status === "approved") return "approved-badge";
+    if (status === "rejected") return "rejected-badge";
+    return "pending-badge";
+  };
 
   const fetchSkills = async () => {
     const res = await fetch(
@@ -16,6 +23,11 @@ function SavedSkills() {
   };
 
   useEffect(() => {
+    if (!user || !user.id) {
+      navigate("/");
+      return;
+    }
+
     fetchSkills();
   }, []);
 
@@ -35,12 +47,12 @@ function SavedSkills() {
   };
 
   const filteredSkills = skills.filter(skill =>
-    skill.skillName.toLowerCase().includes(search.toLowerCase())
+    skill.skillName?.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
     <div className="saved-container">
-      {/* Header */}
+
       <div className="saved-header">
         <h2>Saved Skill Details</h2>
         <span className="skill-count">
@@ -48,7 +60,6 @@ function SavedSkills() {
         </span>
       </div>
 
-      {/* Search */}
       <input
         className="search-bar"
         type="text"
@@ -57,14 +68,19 @@ function SavedSkills() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      {/* Skill Cards */}
       <div className="skills-grid">
+
         {filteredSkills.length === 0 && (
           <p className="no-skill">No skills found.</p>
         )}
 
         {filteredSkills.map((skill) => (
-          <div key={skill._id} className="skill-card">
+          <div key={skill._id} className="skill-card project-card">
+
+            <div className={`status-badge ${getStatusClass(skill.approvalStatus)}`}>
+              {skill.approvalStatus || "pending"}
+            </div>
+
             <h3>{skill.skillName}</h3>
 
             <div className="skill-details">
@@ -89,11 +105,11 @@ function SavedSkills() {
                 Delete
               </button>
             </div>
+
           </div>
         ))}
       </div>
 
-      {/* Back Button */}
       <button
         className="back-btn"
         onClick={() => navigate("/dashboard")}

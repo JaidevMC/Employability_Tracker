@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "../styles/forms.css";
 
 function AddSkill() {
   const navigate = useNavigate();
@@ -97,7 +98,7 @@ function AddSkill() {
         <select value={usage} onChange={(e) => setUsage(e.target.value)}>
           <option value="">Select</option>
           <option>Project Work</option>
-          <option>Daily Office Work</option>
+          <option>Daily Work</option>
           <option>Training / Learning</option>
         </select>
 

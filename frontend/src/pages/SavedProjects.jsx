@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "../styles/saved.css";
 
 function SavedProjects() {
   const [projects, setProjects] = useState([]);
@@ -8,20 +9,35 @@ function SavedProjects() {
   const user = JSON.parse(localStorage.getItem("user"));
 
   const fetchProjects = async () => {
-    const res = await fetch(
-      `http://127.0.0.1:5000/api/user/${user.id}`
-    );
-    const data = await res.json();
-    setProjects(data.projects || []);
+    try {
+      const res = await fetch(
+        `http://127.0.0.1:5000/api/user/${user.id}`
+      );
+      const data = await res.json();
+      setProjects(data.projects || []);
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   useEffect(() => {
+    if (!user || !user.id) {
+      navigate("/");
+      return;
+    }
+
     fetchProjects();
   }, []);
 
   const filteredProjects = projects.filter(project =>
-    project.title.toLowerCase().includes(search.toLowerCase())
+    project.title?.toLowerCase().includes(search.toLowerCase())
   );
+
+  const getStatusClass = (status) => {
+    if (status === "approved") return "approved-badge";
+    if (status === "rejected") return "rejected-badge";
+    return "pending-badge";
+  };
 
   return (
     <div className="saved-container">
@@ -43,13 +59,21 @@ function SavedProjects() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
+      {/* Projects Grid */}
       <div className="skills-grid">
+
         {filteredProjects.length === 0 && (
           <p className="no-skill">No projects found.</p>
         )}
 
         {filteredProjects.map((project) => (
-          <div key={project._id} className="skill-card">
+          <div key={project._id} className="skill-card project-card">
+
+            {/* Approval Status Badge */}
+            <div className={`status-badge ${getStatusClass(project.approvalStatus)}`}>
+              {project.approvalStatus || "pending"}
+            </div>
+
             <h3>{project.title}</h3>
 
             <div className="skill-details">
@@ -58,19 +82,23 @@ function SavedProjects() {
               <p><strong>Technologies:</strong> {project.technologies}</p>
               <p><strong>Duration:</strong> {project.duration}</p>
               <p><strong>Team Size:</strong> {project.teamSize}</p>
-              <p><strong>Status:</strong> {project.status}</p>
+              <p><strong>Project Status:</strong> {project.status}</p>
               <p><strong>Link:</strong> {project.link}</p>
             </div>
+
           </div>
         ))}
+
       </div>
 
+      {/* Back Button */}
       <button
         className="back-btn"
         onClick={() => navigate("/dashboard")}
       >
         Back to Dashboard
       </button>
+
     </div>
   );
 }
