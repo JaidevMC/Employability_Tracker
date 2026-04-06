@@ -6,11 +6,7 @@ require("dotenv").config();
 const app = express();
 
 // Middleware
-const corsOptions = {
-  origin: process.env.CORS_ORIGIN || "http://localhost:3000",
-  credentials: true
-};
-app.use(cors(corsOptions));
+app.use(cors());
 app.use(express.json());
 
 const path = require("path");
