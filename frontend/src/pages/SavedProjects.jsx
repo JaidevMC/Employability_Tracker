@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../services/api";
 import "../styles/saved.css";
 
 function SavedProjects() {
@@ -11,7 +12,7 @@ function SavedProjects() {
   const fetchProjects = async () => {
     try {
       const res = await fetch(
-        `http://127.0.0.1:5000/api/user/${user.id}`
+        `${API_BASE_URL}/api/user/${user.id}`
       );
       const data = await res.json();
       setProjects(data.projects || []);

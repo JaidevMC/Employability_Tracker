@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import API_BASE_URL from "../services/api";
 import "../styles/admin.css";
 
 function AdminStudentDetails() {
@@ -16,7 +17,7 @@ function AdminStudentDetails() {
   }, [id]);
 
   const fetchStudent = async () => {
-    const res = await fetch(`http://127.0.0.1:5000/api/user/${id}`);
+    const res = await fetch(`${API_BASE_URL}/api/user/${id}`);
     const data = await res.json();
     setStudent(data);
   };
@@ -46,7 +47,7 @@ function AdminStudentDetails() {
 
     // ✅ Backend update
     await fetch(
-      `http://127.0.0.1:5000/api/user/admin/update-${type}-status/${student._id}/${itemId}`,
+      `${API_BASE_URL}/api/user/admin/update-${type}-status/${student._id}/${itemId}`,
       {
         method: "PUT",
         headers: { "Content-Type": "application/json" },

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../services/api";
 import "../styles/adminSubmission.css";
 
 function AdminResume() {
@@ -9,7 +10,7 @@ function AdminResume() {
   const [filter, setFilter] = useState("all");
 
   const load = async () => {
-    const res = await fetch("http://127.0.0.1:5000/api/submission/admin/all");
+    const res = await fetch(`${API_BASE_URL}/api/submission/admin/all`);
     const d = await res.json();
 
     const resumes = d
@@ -37,7 +38,7 @@ function AdminResume() {
 
     if (!confirmChange) return;
 
-    await fetch(`http://127.0.0.1:5000/api/submission/update/${id}`, {
+    await fetch(`${API_BASE_URL}/api/submission/update/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -114,7 +115,7 @@ function AdminResume() {
                   {/* FULLSCREEN PREVIEW */}
                   <td>
                     <a
-                      href={`http://127.0.0.1:5000/uploads/${d.fileUrl}`}
+                      href={`${API_BASE_URL}/uploads/${d.fileUrl}`}
                       target="_blank"
                       rel="noreferrer"
                     >

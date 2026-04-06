@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../services/api";
 import "../styles/submission.css";
 
 function StudentReport() {
@@ -12,7 +13,7 @@ function StudentReport() {
 
   /* LOAD DATA */
   const loadData = async () => {
-    const res = await fetch(`http://127.0.0.1:5000/api/submission/user/${userId}`);
+    const res = await fetch(`${API_BASE_URL}/api/submission/user/${userId}`);
     const data = await res.json();
     setHistory(data.filter(d => d.type === "report"));
   };
@@ -33,7 +34,7 @@ function StudentReport() {
     formData.append("type", "report");
     formData.append("title", title);
 
-    await fetch("http://127.0.0.1:5000/api/submission/add", {
+    await fetch(`${API_BASE_URL}/api/submission/add`, {
       method: "POST",
       body: formData
     });
@@ -150,7 +151,7 @@ function StudentReport() {
 
                   <td>
                     <a
-                      href={`http://127.0.0.1:5000/uploads/${h.fileUrl}`}
+                      href={`${API_BASE_URL}/uploads/${h.fileUrl}`}
                       target="_blank"
                       rel="noreferrer"
                     >

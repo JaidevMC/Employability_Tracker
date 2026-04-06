@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../services/api";
 
 function AdminRanking() {
 
@@ -15,7 +16,7 @@ function AdminRanking() {
 
       try {
 
-        const res = await fetch("http://127.0.0.1:5000/api/user/admin/all-users");
+        const res = await fetch(`${API_BASE_URL}/api/user/admin/all-users`);
         const data = await res.json();
 
         console.log("API DATA:", data);

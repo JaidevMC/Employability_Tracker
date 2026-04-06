@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import API_BASE_URL from "../services/api";
 import "../styles/forms.css";
 
 function EditSkill() {
@@ -17,7 +18,7 @@ function EditSkill() {
   useEffect(() => {
     const fetchSkill = async () => {
       const res = await fetch(
-        `http://127.0.0.1:5000/api/user/${user.id}`
+        `${API_BASE_URL}/api/user/${user.id}`
       );
       const data = await res.json();
 
@@ -38,7 +39,7 @@ function EditSkill() {
   // Update skill
   const handleUpdate = async () => {
     await fetch(
-      `http://127.0.0.1:5000/api/user/edit-skill/${user.id}/${skillId}`,
+      `${API_BASE_URL}/api/user/edit-skill/${user.id}/${skillId}`,
       {
         method: "PUT",
         headers: { "Content-Type": "application/json" },

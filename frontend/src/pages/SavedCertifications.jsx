@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../services/api";
 import "../styles/saved.css";
 
 function SavedCertifications() {
@@ -20,7 +21,7 @@ function SavedCertifications() {
       return;
     }
 
-    fetch(`http://127.0.0.1:5000/api/user/${user.id}`)
+    fetch(`${API_BASE_URL}/api/user/${user.id}`)
       .then(res => res.json())
       .then(data => {
         setCertifications(data.certifications || []);

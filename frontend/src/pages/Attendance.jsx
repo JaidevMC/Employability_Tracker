@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../services/api";
 import "../styles/dashboard.css";
 
 function Attendance() {
@@ -23,7 +24,7 @@ function Attendance() {
     try {
 
       const res = await fetch(
-        `http://127.0.0.1:5000/api/user/${userId}`
+        `${API_BASE_URL}/api/user/${userId}`
       );
 
       const data = await res.json();

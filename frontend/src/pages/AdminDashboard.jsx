@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../services/api";
 import {
   BarChart,
   Bar,
@@ -28,25 +29,25 @@ const [showNotif, setShowNotif] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch("http://127.0.0.1:5000/api/user/admin/all-users")
+    fetch(`${API_BASE_URL}/api/user/admin/all-users`)
       .then(res => res.json())
       .then(data => setUsers(data))
       .catch(err => console.log(err));
   }, []);
   useEffect(() => {
-  fetch("http://127.0.0.1:5000/api/submission/admin/all")
+  fetch(`${API_BASE_URL}/api/submission/admin/all`)
     .then(res => res.json())
     .then(setSubmissions);
 }, []);
 
   useEffect(() => {
-  fetch("http://127.0.0.1:5000/api/notification/admin")
+  fetch(`${API_BASE_URL}/api/notification/admin`)
     .then(res => res.json())
     .then(setNotifications);
 }, []);
 
 const handleDone = (id) => {
-  fetch(`http://127.0.0.1:5000/api/notification/read/${id}`, {
+  fetch(`${API_BASE_URL}/api/notification/read/${id}`, {
     method: "PUT"
   });
 
@@ -217,7 +218,7 @@ const rejected = rejectedBase + submissionRejected;
     if (!selectedId) return alert("Select a student");
 
     await fetch(
-      `http://127.0.0.1:5000/api/user/admin/update-attendance/${selectedId}`,
+      `${API_BASE_URL}/api/user/admin/update-attendance/${selectedId}`,
       {
         method: "PUT",
         headers: { "Content-Type": "application/json" },

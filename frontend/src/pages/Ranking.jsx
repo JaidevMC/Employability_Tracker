@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../services/api";
 import "../styles/ranking.css";
 
 function Ranking() {
@@ -13,7 +14,7 @@ function Ranking() {
 
     const loadUsers = async () => {
 
-      const res = await fetch("http://127.0.0.1:5000/api/user/admin/all-users");
+      const res = await fetch(`${API_BASE_URL}/api/user/admin/all-users`);
       const data = await res.json();
 
       const usersList = Array.isArray(data[0]) ? data[0] : data;

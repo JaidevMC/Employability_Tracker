@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../services/api";
 import "../styles/forms.css";
 
 function AddCertification() {
@@ -22,7 +23,7 @@ function AddCertification() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:5000/api/user/add-certification/${user.id}`,
+        `${API_BASE_URL}/api/user/add-certification/${user.id}`,
         {
           method: "POST",
           headers: {

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../services/api";
 import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis
@@ -18,7 +19,7 @@ function AdminPerformance() {
   useEffect(() => {
 
     const loadUsers = async () => {
-      const res = await fetch("http://127.0.0.1:5000/api/user/admin/all-users");
+      const res = await fetch(`${API_BASE_URL}/api/user/admin/all-users`);
       const data = await res.json();
       const usersList = Array.isArray(data[0]) ? data[0] : data;
       const students = usersList.filter((u) => u.role !== "admin");
@@ -26,7 +27,7 @@ function AdminPerformance() {
     };
 
     const loadSubmissions = async () => {
-      const res = await fetch("http://127.0.0.1:5000/api/submission/admin/all");
+      const res = await fetch(`${API_BASE_URL}/api/submission/admin/all`);
       const data = await res.json();
       setSubmissions(data);
     };

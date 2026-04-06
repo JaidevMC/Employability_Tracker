@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../services/api";
 import "../styles/saved.css";
 
 function SavedInternships() {
@@ -16,7 +17,7 @@ function SavedInternships() {
 
   const fetchInternships = async () => {
     const res = await fetch(
-      `http://127.0.0.1:5000/api/user/${user.id}`
+      `${API_BASE_URL}/api/user/${user.id}`
     );
     const data = await res.json();
     setInternships(data.internships || []);

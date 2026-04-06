@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../services/api";
 import {
   PieChart, Pie, Cell, Tooltip,
   BarChart, Bar, XAxis, YAxis, CartesianGrid
@@ -17,18 +18,18 @@ function StudentPerformance() {
 
   useEffect(() => {
 
-    fetch(`http://127.0.0.1:5000/api/user/${userId}`)
+    fetch(`${API_BASE_URL}/api/user/${userId}`)
       .then(res => res.json())
       .then(setUserData);
 
-    fetch(`http://127.0.0.1:5000/api/submission/user/${userId}`)
+    fetch(`${API_BASE_URL}/api/submission/user/${userId}`)
       .then(res => res.json())
       .then(data => {
         setResumeCount(data.filter(d => d.type === "resume" && d.approvalStatus === "approved").length);
         setReportCount(data.filter(d => d.type === "report" && d.approvalStatus === "approved").length);
       });
 
-    fetch(`http://127.0.0.1:5000/api/experience/user/${userId}`)
+    fetch(`${API_BASE_URL}/api/experience/user/${userId}`)
       .then(res => res.json())
       .then(data => {
         setSelectedExp(data.filter(d => d.status === "selected").length);

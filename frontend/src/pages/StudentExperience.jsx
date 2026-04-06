@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../services/api";
 import "../styles/studentExperience.css";
 
 function StudentExperience() {
@@ -24,7 +25,7 @@ function StudentExperience() {
   /* ================= LOAD ================= */
 
   const load = async () => {
-    const res = await fetch(`http://127.0.0.1:5000/api/experience/user/${userId}`);
+    const res = await fetch(`${API_BASE_URL}/api/experience/user/${userId}`);
     const d = await res.json();
     setData(d);
   };
@@ -40,8 +41,8 @@ function StudentExperience() {
     if (!form.company || !form.role) return;
 
     const url = editId
-      ? `http://127.0.0.1:5000/api/experience/update/${editId}`
-      : "http://127.0.0.1:5000/api/experience/add";
+      ? `${API_BASE_URL}/api/experience/update/${editId}`
+      : `${API_BASE_URL}/api/experience/add`;
 
     const method = editId ? "PUT" : "POST";
 
@@ -90,7 +91,7 @@ function StudentExperience() {
   /* ================= DELETE ================= */
 
   const handleDelete = async (id) => {
-    await fetch(`http://127.0.0.1:5000/api/experience/delete/${id}`, {
+    await fetch(`${API_BASE_URL}/api/experience/delete/${id}`, {
       method: "DELETE"
     });
     load();

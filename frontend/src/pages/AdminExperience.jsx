@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../services/api";
 import "../styles/adminExperience.css";
 
 function AdminExperience() {
@@ -10,7 +11,7 @@ function AdminExperience() {
   /* ================= LOAD ================= */
 
   const load = async () => {
-    const res = await fetch("http://127.0.0.1:5000/api/experience/admin/all");
+    const res = await fetch(`${API_BASE_URL}/api/experience/admin/all`);
     const d = await res.json();
     setData(d);
   };
@@ -22,7 +23,7 @@ function AdminExperience() {
   /* ================= UPDATE STATUS ================= */
 
   const updateStatus = async (id, status) => {
-    await fetch(`http://127.0.0.1:5000/api/experience/update/${id}`, {
+    await fetch(`${API_BASE_URL}/api/experience/update/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status })
@@ -33,7 +34,7 @@ function AdminExperience() {
   /* ================= UPDATE FEEDBACK ================= */
 
   const updateFeedback = async (id) => {
-    await fetch(`http://127.0.0.1:5000/api/experience/update/${id}`, {
+    await fetch(`${API_BASE_URL}/api/experience/update/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import API_BASE_URL from "../services/api";
 import "../styles/dashboard.css";
 
 function Dashboard({ setIsLoggedIn }) {
@@ -16,7 +17,7 @@ function Dashboard({ setIsLoggedIn }) {
 
   /* 🔔 DONE FUNCTION */
   const handleDone = (id) => {
-    fetch(`http://127.0.0.1:5000/api/notification/read/${id}`, {
+    fetch(`${API_BASE_URL}/api/notification/read/${id}`, {
       method: "PUT"
     });
 
@@ -28,7 +29,7 @@ function Dashboard({ setIsLoggedIn }) {
   useEffect(() => {
     if (!userId) return;
 
-    fetch(`http://127.0.0.1:5000/api/user/${userId}`)
+    fetch(`${API_BASE_URL}/api/user/${userId}`)
       .then(res => res.json())
       .then(data => setUserData(data));
   }, [userId]);
@@ -37,7 +38,7 @@ function Dashboard({ setIsLoggedIn }) {
   useEffect(() => {
     if (!userId) return;
 
-    fetch(`http://127.0.0.1:5000/api/notification/${userId}`)
+    fetch(`${API_BASE_URL}/api/notification/${userId}`)
       .then(res => res.json())
       .then(data => {
         console.log("NOTIFICATIONS:", data);

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../services/api";
 import "../styles/forms.css";
 
 function AddSkill() {
@@ -22,7 +23,7 @@ function AddSkill() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:5000/api/user/add-skill/${user.id}`,
+        `${API_BASE_URL}/api/user/add-skill/${user.id}`,
         {
           method: "POST",
           headers: {

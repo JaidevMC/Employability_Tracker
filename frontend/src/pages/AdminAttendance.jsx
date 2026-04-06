@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../services/api";
 import "../styles/admin.css";
 
 function AdminAttendance() {
@@ -14,7 +15,7 @@ function AdminAttendance() {
   // Load attendance
   const loadAttendance = async () => {
 
-    const res = await fetch("http://127.0.0.1:5000/api/user/admin/all-users");
+    const res = await fetch(`${API_BASE_URL}/api/user/admin/all-users`);
     const data = await res.json();
 
     setStudents(data);
@@ -76,7 +77,7 @@ function AdminAttendance() {
       if (!status) {
 
         return fetch(
-          `http://127.0.0.1:5000/api/user/admin/remove-attendance/${student._id}`,
+          `${API_BASE_URL}/api/user/admin/remove-attendance/${student._id}`,
           {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
@@ -91,7 +92,7 @@ function AdminAttendance() {
 
       // Otherwise update attendance
       return fetch(
-        `http://127.0.0.1:5000/api/user/admin/update-attendance/${student._id}`,
+        `${API_BASE_URL}/api/user/admin/update-attendance/${student._id}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
